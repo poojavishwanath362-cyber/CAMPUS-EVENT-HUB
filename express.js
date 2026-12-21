@@ -11,6 +11,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Authentication routes
+app.use("/api/auth", require("./routes/authRoutes"));
+
 // Test route
 app.get("/", (req, res) => {
     res.json({
