@@ -7,7 +7,10 @@ const {
     createEvent
 } = require("../controllers/eventController");
 
-const { protect } = require("../middleware/authMiddleware");
+const {
+    protect,
+    authorize
+} = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
@@ -18,6 +21,6 @@ router.get("/", getAllEvents);
 router.get("/:id", getEventById);
 
 // Create an event (login required)
-router.post("/", protect, createEvent);
+router.post("/", protect, authorize("organizer", "admin"), createEvent);
 
 module.exports = router;
