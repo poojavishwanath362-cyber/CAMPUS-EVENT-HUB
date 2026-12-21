@@ -4,7 +4,8 @@ const express = require("express");
 const {
     getAllEvents,
     getEventById,
-    createEvent
+    createEvent,
+    registerForEvent
 } = require("../controllers/eventController");
 
 const {
@@ -23,4 +24,6 @@ router.get("/:id", getEventById);
 // Create an event (login required)
 router.post("/", protect, authorize("organizer", "admin"), createEvent);
 
+// Register for an event (login required)
+router.post("/:id/register", protect, registerForEvent);
 module.exports = router;
