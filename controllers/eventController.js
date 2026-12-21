@@ -82,3 +82,53 @@ exports.createEvent = async (req, res) => {
         });
     }
 };
+
+
+// Register a student for an event
+exports.registerForEvent = async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
+
+        if (!event) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found"
+            });
+        }
+
+        const userId = req.user._id;
+
+        // Check duplicate registration
+        if (event.registrations.some(
+            id => id.toString() === userId.toString()
+        )) {
+            return res.status(409).json({
+                success: false,
+                message: "You are already registered"
+            });
+        }
+
+        // Check event capacity
+        if (event.registrations.length >= event.capacity) {
+            return res.status(400).json({
+                success: false,
+                message: "Event is fully booked"
+            });
+        }
+
+        // Add student registration
+        event.registrations.push(userId);
+        await event.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Event registration successful"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Event registration failed"
+        });
+    }
+};
