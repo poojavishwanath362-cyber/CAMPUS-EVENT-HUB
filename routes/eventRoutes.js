@@ -26,4 +26,14 @@ router.post("/", protect, authorize("organizer", "admin"), createEvent);
 
 // Register for an event (login required)
 router.post("/:id/register", protect, registerForEvent);
+
+// Cancel event registration (login required)
+router.delete("/:id/register", protect, cancelRegistration);
 module.exports = router;
+const {
+    getAllEvents,
+    getEventById,
+    createEvent,
+    registerForEvent,
+    cancelRegistration
+} = require("../controllers/eventController");
