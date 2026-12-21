@@ -132,3 +132,47 @@ exports.registerForEvent = async (req, res) => {
         });
     }
 };
+
+// Cancel event registration
+exports.cancelRegistration = async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
+
+        if (!event) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found"
+            });
+        }
+
+        const userId = req.user._id;
+
+        const isRegistered = event.registrations.some(
+            id => id.toString() === userId.toString()
+        );
+
+        if (!isRegistered) {
+            return res.status(400).json({
+                success: false,
+                message: "You are not registered for this event"
+            });
+        }
+
+        event.registrations = event.registrations.filter(
+            id => id.toString() !== userId.toString()
+        );
+
+        await event.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Registration cancelled successfully"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to cancel registration"
+        });
+    }
+};
