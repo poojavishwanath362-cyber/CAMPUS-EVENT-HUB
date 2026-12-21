@@ -14,6 +14,9 @@ app.use(express.urlencoded({ extended: true }));
 // Authentication routes
 app.use("/api/auth", require("./routes/authRoutes"));
 
+// Event routes
+app.use("/api/events", require("./routes/eventRoutes"));
+
 // Test route
 app.get("/", (req, res) => {
     res.json({
