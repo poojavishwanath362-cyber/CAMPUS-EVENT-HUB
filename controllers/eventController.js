@@ -176,3 +176,26 @@ exports.cancelRegistration = async (req, res) => {
         });
     }
 };
+
+// Get events registered by the logged-in student
+exports.getMyEvents = async (req, res) => {
+    try {
+        const events = await Event.find({
+            registrations: req.user._id
+        })
+            .populate("organizer", "name email")
+            .sort({ date: 1 });
+
+        res.status(200).json({
+            success: true,
+            count: events.length,
+            events
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch your registered events"
+        });
+    }
+};
