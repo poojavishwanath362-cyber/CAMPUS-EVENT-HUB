@@ -1,0 +1,30 @@
+
+{
+  "name": "campus-event-hub",
+  "version": "1.0.0",
+  "description": "A full-stack campus event management platform for students and organizers",
+  "main": "express.js",
+  "scripts": {
+    "start": "node express.js",
+    "dev": "nodemon express.js"
+  },
+  "keywords": [
+    "campus",
+    "events",
+    "college",
+    "event-management"
+  ],
+  "author": "B.Tech Student",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.16.0",
+    "dotenv": "^16.5.0",
+    "cors": "^2.8.5",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
